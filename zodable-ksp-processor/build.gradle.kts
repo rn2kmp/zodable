@@ -1,3 +1,7 @@
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+import com.vanniktech.maven.publish.KotlinJvm
+
 plugins {
     kotlin("jvm")
     kotlin("plugin.serialization")
@@ -7,7 +11,9 @@ plugins {
 }
 
 mavenPublishing {
-    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
+    // Empty javadoc jars to stay under the Maven Central file/size limits
+    configure(KotlinJvm(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources()))
+    publishToMavenCentral()
     signAllPublications()
     pom {
         name.set("zodable-ksp-processor")
@@ -38,6 +44,6 @@ kotlin {
 }
 
 dependencies {
-    api("com.google.devtools.ksp:symbol-processing-api:2.2.20-2.0.4")
+    api("com.google.devtools.ksp:symbol-processing-api:2.3.12")
     api(project(":zodable-annotations"))
 }

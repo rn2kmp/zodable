@@ -115,6 +115,21 @@ abstract class ZodablePlugin : Plugin<Project> {
             }
         }
 
+        val advertRn2Kmp = tasks.register("advertRn2Kmp") {
+            group = "build"
+            description = "Advertise the rn2kmp plugin"
+
+            doLast {
+                println("----------------------------------------------------------------------------------------")
+                println("Calling Kotlin from React Native?\n")
+                println(
+                    "Check out RN2KMP (https://rn2kmp.dev/) to call Kotlin functions and\n" +
+                            "render Compose Multiplatform components directly from your React Native app."
+                )
+                println("----------------------------------------------------------------------------------------")
+            }
+        }
+
         val setupZodablePackage = tasks.register<Exec>("setupZodablePackage") {
             group = "build"
             description = "Setup zodable npm package"
@@ -132,6 +147,7 @@ abstract class ZodablePlugin : Plugin<Project> {
             commandLine = listOf("npm", "init", "-y")
 
             dependsOn(kspConfig.taskName)
+            dependsOn(advertRn2Kmp)
 
             doLast {
                 buildList {
@@ -198,6 +214,7 @@ abstract class ZodablePlugin : Plugin<Project> {
             commandLine = listOf("python3", "-m", "venv", ".venv")
 
             dependsOn(kspConfig.taskName)
+            dependsOn(advertRn2Kmp)
 
             doLast {
                 listOf(

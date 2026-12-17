@@ -1,8 +1,12 @@
+import com.vanniktech.maven.publish.GradlePlugin
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
     `kotlin-dsl`
     id("com.gradle.plugin-publish") version "1.2.1"
-    id("com.google.devtools.ksp") version "2.2.20-2.0.4"
-    id("com.vanniktech.maven.publish") version "0.28.0"
+    id("com.google.devtools.ksp") version "2.3.12"
+    id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
 repositories {
@@ -13,8 +17,8 @@ repositories {
 kotlin {
     jvmToolchain(21)
     dependencies {
-        implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20")
-        implementation("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.2.20-2.0.4")
+        implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20")
+        implementation("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.12")
     }
 }
 
@@ -37,7 +41,9 @@ gradlePlugin {
 }
 
 mavenPublishing {
-    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
+    // Empty javadoc jars to stay under the Maven Central file/size limits
+    configure(GradlePlugin(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources()))
+    publishToMavenCentral()
     signAllPublications()
     pom {
         name.set("zodable-gradle-plugin")
