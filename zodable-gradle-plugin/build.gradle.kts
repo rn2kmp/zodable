@@ -23,7 +23,7 @@ kotlin {
 }
 
 group = "dev.zodable"
-version = "1.7.6"
+version = "1.7.7"
 
 gradlePlugin {
     website = "https://github.com/rn2kmp/zodable"
