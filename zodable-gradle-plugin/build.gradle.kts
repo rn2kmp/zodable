@@ -1,7 +1,3 @@
-import com.vanniktech.maven.publish.GradlePlugin
-import com.vanniktech.maven.publish.JavadocJar
-import com.vanniktech.maven.publish.SourcesJar
-
 plugins {
     `kotlin-dsl`
     id("com.gradle.plugin-publish") version "1.2.1"
@@ -41,8 +37,6 @@ gradlePlugin {
 }
 
 mavenPublishing {
-    // Empty javadoc jars to stay under the Maven Central file/size limits
-    configure(GradlePlugin(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources()))
     publishToMavenCentral()
     signAllPublications()
     pom {
