@@ -22,8 +22,8 @@ group = "dev.zodable"
 version = "1.7.6"
 
 gradlePlugin {
-    website = "https://github.com/zodable/zodable"
-    vcsUrl = "https://github.com/zodable/zodable.git"
+    website = "https://github.com/rn2kmp/zodable"
+    vcsUrl = "https://github.com/rn2kmp/zodable.git"
 
     plugins {
         create("zodable-gradle-plugin") {
@@ -42,7 +42,7 @@ mavenPublishing {
     pom {
         name.set("zodable-gradle-plugin")
         description.set("Generate zod schemas from Kotlin data classes.")
-        url.set("https://github.com/zodable/zodable")
+        url.set("https://github.com/rn2kmp/zodable")
         licenses {
             license {
                 name.set("Apache 2.0")
@@ -58,7 +58,7 @@ mavenPublishing {
             }
         }
         scm {
-            url.set("https://github.com/zodable/zodable.git")
+            url.set("https://github.com/rn2kmp/zodable.git")
         }
     }
 }
