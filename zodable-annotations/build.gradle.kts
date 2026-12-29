@@ -72,6 +72,12 @@ kotlin {
         nodejs()
         browser()
     }
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs {
+        binaries.library()
+        nodejs()
+        browser()
+    }
 
     applyDefaultHierarchyTemplate()
     sourceSets {
